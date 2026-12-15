@@ -1,67 +1,35 @@
-﻿
-# Application Tracker
+﻿# Application Tracker
 
 A full-stack web application to manage and track job applications.
 
 ## Tech Stack
 
-### Frontend
-- React
-- TypeScript
-- Vite
-
-### Backend
-- Node.js
-- Fastify
-- TypeScript
-
-### Database
-- PostgreSQL (planned)
-- Prisma (planned)
+- **Frontend:** React, TypeScript, Vite
+- **Backend:** Node.js, Fastify, TypeScript
+- **Database:** PostgreSQL
+- **ORM:** Prisma
 
 ## Project Structure
 
-- `frontend/` - React frontend
-- `backend/` - Fastify backend
+```text
+application-tracker/
+├── frontend/
+├── backend/
+├── docker-compose.yml
+└── README.md
+```
 
-## Prerequisites
+## Features
 
-- Node.js
-- npm
+- Create and manage job applications
+- Track application statuses
+- Store application data in PostgreSQL
+- REST API with request validation
 
 ## Getting Started
 
-### 1. Clone the repository
-
-```bash
-git clone <repository-url>
-cd application-tracker
-```
-
-### 2. Start the backend
-
-```bash
-cd backend
-npm install
-npm run dev
-```
-
-Backend runs at http://localhost:3000.
-
-Health check: http://localhost:3000/health
-
-### 3. Start the frontend
-
-Open another terminal:
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Frontend runs at http://localhost:5173.
+For setup instructions and development guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-This project is currently for portfolio and learning purposes.
+This project is built for portfolio and learning purposes.
