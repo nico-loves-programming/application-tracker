@@ -49,6 +49,23 @@ jobs:
   backend:
     name: Backend Checks
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: local_dev_password
+          POSTGRES_DB: application_tracker
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U app -d application_tracker"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql://app:local_dev_password@localhost:5432/application_tracker
 
     defaults:
       run:
@@ -70,8 +87,9 @@ jobs:
 
       - name: Generate Prisma Client
         run: npx prisma generate
-        env:
-          DATABASE_URL: postgresql://app:local_dev_password@localhost:5432/application_tracker
+
+      - name: Push database schema
+        run: npx prisma db push
 
       - name: Lint
         run: npm run lint
