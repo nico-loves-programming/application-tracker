@@ -18,3 +18,13 @@ export const createApplicationSchema = z.object({
   notes: z.string().optional(),
   status: ApplicationStatus.optional(),
 });
+
+export const applicationIdSchema = z.object({
+  id: z.string().uuid(),
+});
+
+export const updateApplicationSchema = createApplicationSchema
+  .partial()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: 'At least one field must be provided',
+  });
