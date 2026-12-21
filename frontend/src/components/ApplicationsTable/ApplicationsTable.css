@@ -1,37 +1,106 @@
-﻿import type {Application} from "../types/application.ts";
-interface ApplicationTableProps {
-    applications: Application[];
+﻿.applications-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
 }
 
-function ApplicationsTable({ applications }: ApplicationTableProps) {
-    return(
-        <table>
-            <thead>
-            <tr>
-                <th>Unternehmen</th>
-                <th>Position</th>
-                <th>Standort</th>
-                <th>Bewerbungsdatum</th>
-                <th>Status</th>
-            </tr>
-            </thead>
-
-            <tbody>
-                {applications.map((application) => (
-                    <tr key={application.id}>
-                        <td>{application.company}</td>
-                        <td>{application.position}</td>
-                        <td>{application.location ?? '-'}</td>
-                        <td>
-                            {application.appliedAt ? new Date(application.appliedAt).toLocaleDateString('de-DE')
-                            : '-'}
-                        </td>
-                        <td>{application.status}</td>
-                    </tr>
-            ))}
-            </tbody>
-        </table>
-    );
+.applications-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
 }
 
-export default ApplicationsTable;
+.applications-table th {
+  padding: 16px 20px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border);
+}
+
+.applications-table td {
+  padding: 18px 20px;
+  color: var(--text);
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.applications-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Light Mode */
+
+.status-planned {
+  background: #e8e8e5;
+  color: #55585f;
+}
+
+.status-applied {
+  background: #dce8f5;
+  color: #345b83;
+}
+
+.status-interview {
+  background: #f3e8d2;
+  color: #896322;
+}
+
+.status-offer {
+  background: #dcebdd;
+  color: #376b3b;
+}
+
+.status-rejected {
+  background: #f0dddd;
+  color: #934747;
+}
+
+.status-withdraw {
+  background: #e6e1ed;
+  color: #66547e;
+}
+
+/* Dark Mode */
+
+[data-theme='dark'] .status-planned {
+  background: #383b42;
+  color: #c3c5ca;
+}
+
+[data-theme='dark'] .status-applied {
+  background: #293e55;
+  color: #a9c8ed;
+}
+
+[data-theme='dark'] .status-interview {
+  background: #51432d;
+  color: #e8c98d;
+}
+
+[data-theme='dark'] .status-offer {
+  background: #2c4933;
+  color: #a7d5ad;
+}
+
+[data-theme='dark'] .status-rejected {
+  background: #503333;
+  color: #e6aaaa;
+}
+
+[data-theme='dark'] .status-withdraw {
+  background: #40374e;
+  color: #c8b7e2;
+}
